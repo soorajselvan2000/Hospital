@@ -1,0 +1,45 @@
+{% extends 'layout/app-layout.html' %}
+
+{% block 'content' %}
+<!-- Report Page Layout -->
+<div class="container mt-4">
+    <!-- Navbar Section -->
+    <div class="text-center mb-4" >
+        <h2 class="mb-0">Doctor Visit Report</h2>
+    </div>
+
+    <!-- Filters Section -->
+    <form method="POST" class="d-flex align-items-center mt-3">
+        {% csrf_token %}
+        <label for="month" class="me-2 fw-bold">Select a Month:</label>
+        <input type="month" id="month" name="month" class="form-control w-auto">
+        <button type="submit" id="searchButton" class="btn btn-primary ms-2">Search</button>
+    </form>
+
+    <!-- Report Table Section -->
+    <table class="table table-bordered table-sm mt-3">
+        <thead class="table-dark text-center">
+            <tr>
+                <th>Doctor Name</th>
+                <th>Department</th>
+                <th>Total Visits</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% if visits_report %}
+                {% for report in visits_report %}
+                    <tr class="text-center">
+                        <td>{{ report.doctor__dr_name }}</td>
+                        <td>{{ report.doctor__dr_department }}</td>
+                        <td>{{ report.total_visits }}</td>
+                    </tr>
+                {% endfor %}
+            {% else %}
+                <tr>
+                    <td colspan="3" class="text-center text-muted">No visits found for the selected month.</td>
+                </tr>
+            {% endif %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

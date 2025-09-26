@@ -1,0 +1,43 @@
+{% extends 'layout/app-layout.html' %}
+
+{% block 'content' %}
+
+<div class="container mt-5">
+    <h2 class="text-center mb-4">Doctor Info</h2>
+    <div class="table-responsive">
+        <table class="table table-hover table-bordered">
+            <thead class="thead-light">
+                <tr>
+                    <th>Image</th>
+                    <th>Dr. Name</th>
+                    <th>Department</th>
+                    <th>Qualification</th>
+                    <th>Experience (<em>in years</em>)</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><img src="{{ doctor.dr_image.url }}" alt="Doctor Image" class="img-fluid" style="max-width: 100px;"></td>
+                    <td> {{doctor.dr_name}} </td>
+                    <td> {{doctor.dr_department}} </td>
+                    <td> {{doctor.dr_qualification}} </td>
+                    <td> {{doctor.dr_experience}} </td>
+                    <td>
+                        <a href="{% url 'editDoctor' doctor.id %}"><button class="btn btn-primary btn-sm d-inline">Edit</button></a>
+                        <form action="{% url 'disableDoctor' doctor.id%}" method="post" class="d-inline">
+                            {% csrf_token %}
+                            <button 
+                                class="btn btn-sm {% if doctor.is_enable %}btn-danger{% else %}btn-success{% endif %}">
+                                {% if doctor.is_enable %} Disable {% else %} Enable {% endif %}
+                            </button>
+                        </form>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <a href="{% url 'doctorManage' %}" class="text-center">Go back</a>
+    </div>
+</div>
+
+{% endblock %}

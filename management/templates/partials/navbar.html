@@ -1,0 +1,46 @@
+<nav class="navbar navbar-expand-lg navbar-light bg-light shadow-sm">
+  <div class="container-fluid">
+      <!-- Left side: Brand (Plain Text) -->
+      <span class="navbar-text font-weight-bold text-primary">MedHome-admin</span>
+
+      <!-- Navbar Toggler for mobile -->
+      <button
+          class="navbar-toggler"
+          type="button"
+          data-toggle="collapse"
+          data-target="#navbarNav"
+          aria-controls="navbarNav"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+      >
+          <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <!-- Right side: Links -->
+      <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav ml-auto">
+              <li class="nav-item">
+                  <a class="nav-link {% if request.path == '/appoinments/' %}active{% endif %}" href="{% url 'appoinments' %}">Appointments</a>
+              </li>
+              <li class="nav-item">
+                  <a class="nav-link" href="{% url 'userManage' %}">User Management</a>
+              </li>
+              <li class="nav-item">
+                  <a class="nav-link" href="{% url 'doctorManage' %}">Doctor Management</a>
+              </li>
+              <li class="nav-item">
+                  <a class="nav-link" href="{% url 'doctor_report' %}">Reports</a>
+              </li>
+              {% if user.is_authenticated %}
+                  <li class="nav-item">
+                      <a class="nav-link text-danger" href="{% url 'admin-logout' %}">Logout</a>
+                  </li>
+              {% else %}
+                  <li class="nav-item">
+                      <a class="nav-link text-primary" href="{% url 'admin-login' %}">Login</a>
+                  </li>
+              {% endif %}
+          </ul>
+      </div>
+  </div>
+</nav>

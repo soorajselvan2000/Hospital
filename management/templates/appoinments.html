@@ -1,0 +1,94 @@
+{% extends 'layout/app-layout.html' %}
+
+{% block 'content' %}
+
+<!-- Today's Appointments Table (NOT AFFECTED BY SEARCH) -->
+<h2 class="text-center mb-4">Today's Appointments:</h2>
+<table class="table">
+  <thead>
+    <tr>
+      <th>User Id</th>
+      <th>User Name</th>
+      <th>Doctor</th>
+      <th>Department</th>
+      <th>Time</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for appointment in todays_appoinments %}
+    <tr>
+      <td>{{ appointment.user.id }}</td>
+      <td>{{ appointment.user.name }}</td>
+      <td>{{ appointment.doctor.dr_name }}</td>
+      <td>{{ appointment.doctor.dr_department }}</td>
+      <td>{{ appointment.time }}</td>
+    </tr>
+    {% empty %}
+    <tr>
+      <td colspan="5" class="text-center">No appointments for today</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+<h2 class="text-center mb-4">All appointments</h2>
+
+<!-- Search Form -->
+<div class="d-flex justify-content-center align-items-center mb-4">
+  <form method="GET" action="" class="form-inline">
+    
+    <!-- Date Filter -->
+    <div class="form-group mb-2 mr-3">
+      <label for="by_date" class="mr-2">Date</label>
+      <input type="date" id="by_date" name="by_date" class="form-control" value="{{ request.GET.by_date }}">
+    </div>
+
+    <!-- Doctor Filter -->
+    <div class="form-group mb-2 mr-3">
+      <label for="by_doctor" class="mr-2">Doctor</label>
+      <select class="form-control" id="by_doctor" name="by_doctor">
+        <option value="">Select Doctor</option> <!-- Default empty selection -->
+        {% for doctor in all_doctors %}
+        <option value="{{ doctor.dr_name }}" {% if request.GET.by_doctor == doctor.dr_name %}selected{% endif %}>
+          {{ doctor.dr_name }}
+        </option>
+        {% endfor %}
+      </select>
+    </div>
+
+    <button type="submit" class="btn btn-primary ml-2 mb-2">Search</button>
+  </form>
+</div>
+
+<!-- All Appointments Table -->
+<table class="table table-bordered">
+  <thead>
+    <tr>
+      <th>User Id</th>
+      <th>User Name</th>
+      <th>Doctor</th>
+      <th>Department</th>
+      <th>Date</th>
+      <th>Time</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for appointment in all_appoinments %}
+    <tr>
+      <td>{{ appointment.user.id }}</td>
+      <td>{{ appointment.user.name }}</td>
+      <td>{{ appointment.doctor.dr_name }}</td>
+      <td>{{ appointment.doctor.dr_department }}</td>
+      <td>{{ appointment.date }}</td>
+      <td>{{ appointment.time }}</td>
+    </tr>
+    {% empty %}
+    <tr>
+      <td colspan="6" class="text-center">No appointments found</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+
+{% endblock %}

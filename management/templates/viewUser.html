@@ -1,0 +1,51 @@
+{% extends 'layout/app-layout.html' %}
+{% block 'content' %}
+
+<div class="container mt-5 d-flex flex-column align-items-center">
+    <h1 class="mb-4">User Details</h1>
+
+    <div class="w-50 text-center">
+        <p class="fs-5"><strong>Name:</strong> {{ user.name }}</p>
+        <p class="fs-5"><strong>Email:</strong> {{ user.email }}</p>
+        <p class="fs-5"><strong>Gender:</strong>
+        {% if user.gender == "M" %} Male
+        {% elif user.gender == "F" %} Female
+        {% elif user.gender == "O" %} Others
+        {% endif %}
+    </p>
+        <p class="fs-5"><strong>Age:</strong> {{ user.age }}</p>
+        <p class="fs-5"><strong>Address:</strong> {{ user.address }}</p>
+        <p class="fs-5"><strong>Contact Number:</strong> {{ user.phone_number }}</p>
+    </div>
+
+    <h2 class="mb-4">Appointment Summary</h2>
+
+    <table class="table table-bordered table-hover">
+        <thead class="thead-light">
+            <tr >
+                <th>Doctor</th>
+                <th>Department</th>
+                <th>Date</th>
+                <th>Time</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for appoinments in appoinments_taken %}
+            <tr>
+                <td> {{appoinments.doctor.dr_name}} </td>
+                <td> {{appoinments.doctor.dr_department}} </td>
+                <td> {{appoinments.date}} </td>
+                <td> {{appoinments.time}} </td>
+            </tr>
+            {% empty %}
+            <tr colspan="6">
+                <td class="text-center">{{user.name}} have no appointments</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <a href="{% url 'userManage' %}" class="btn btn-primary mt-4">Go Back to Users</a>
+</div>
+
+{% endblock %}
